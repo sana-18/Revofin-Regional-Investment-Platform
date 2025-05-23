@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -22,8 +21,8 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
   const navigationItems = [
     { id: 'home', label: 'Accueil', icon: Home },
     { id: 'analysis', label: 'Analyse Combinée', icon: BarChart3 },
-    { id: 'preferences', label: 'Préférences d\'Investissement', icon: Settings },
-    { id: 'recommendations', label: 'Recommandations', icon: Target },
+    { id: 'preferences', label: 'Recommandations', icon: Target },
+    { id: 'recommendations', label: 'Assistant IA', icon: Bot },
   ];
 
   return (
@@ -83,7 +82,7 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
                 variant="outline"
                 size="sm"
                 className="border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500"
-                onClick={() => onSectionChange('ai-assistant')}
+                onClick={() => onSectionChange('recommendations')}
               >
                 <Mic className="w-4 h-4" />
               </Button>
@@ -91,7 +90,7 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
                 variant="outline"
                 size="sm"
                 className="border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500"
-                onClick={() => onSectionChange('ai-assistant')}
+                onClick={() => onSectionChange('recommendations')}
               >
                 <Upload className="w-4 h-4" />
               </Button>
@@ -99,7 +98,7 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
                 variant="default"
                 size="sm"
                 className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
-                onClick={() => onSectionChange('ai-assistant')}
+                onClick={() => onSectionChange('recommendations')}
               >
                 <Bot className="w-4 h-4 mr-2" />
                 <span className="hidden sm:inline">Assistant</span>
