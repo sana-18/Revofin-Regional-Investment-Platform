@@ -268,9 +268,9 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex">
       <Header activeSection={activeSection} onSectionChange={setActiveSection} />
-      <main className="w-full">
+      <main className="flex-1 overflow-auto">
         {renderContent()}
       </main>
     </div>
