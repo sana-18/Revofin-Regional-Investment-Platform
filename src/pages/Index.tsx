@@ -1,6 +1,5 @@
-
 import React, { useState } from 'react';
-import { Sidebar } from '@/components/Sidebar';
+import { Header } from '@/components/Header';
 import { HomePage } from '@/components/HomePage';
 import { CombinedAnalysis } from '@/components/CombinedAnalysis';
 import { InvestmentPreferences } from '@/components/InvestmentPreferences';
@@ -270,7 +269,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background flex">
-      <Sidebar activeSection={activeSection} onSectionChange={setActiveSection} />
+      <Header activeSection={activeSection} onSectionChange={setActiveSection} />
       <main className="flex-1 overflow-auto">
         {renderContent()}
       </main>
