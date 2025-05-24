@@ -14,10 +14,7 @@ import {
   Lightbulb,
   TrendingUp,
   MapPin,
-  Building2,
-  Mic,
-  Upload,
-  MicOff
+  Building2
 } from 'lucide-react';
 
 interface Message {
@@ -45,7 +42,6 @@ export function AIAssistant() {
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [isRecording, setIsRecording] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -151,27 +147,6 @@ export function AIAssistant() {
     simulateAIResponse(question);
   };
 
-  const handleMicToggle = () => {
-    setIsRecording(!isRecording);
-    // TODO: Implement voice recording logic
-    console.log(isRecording ? 'Stopping recording...' : 'Starting recording...');
-  };
-
-  const handleFileUpload = () => {
-    // TODO: Implement file upload logic
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.pdf,.doc,.docx,.txt';
-    input.onchange = (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (file) {
-        console.log('File selected:', file.name);
-        // Process the uploaded file here
-      }
-    };
-    input.click();
-  };
-
   return (
     <div className="p-6 space-y-6 h-full flex flex-col">
       <div className="flex items-center justify-between">
@@ -223,38 +198,6 @@ export function AIAssistant() {
                   </div>
                 );
               })}
-            </CardContent>
-          </Card>
-
-          {/* AI Tools */}
-          <Card className="gradient-card border-slate-700/50">
-            <CardHeader>
-              <CardTitle className="text-white text-lg flex items-center">
-                <Bot className="w-5 h-5 mr-2 text-cyan-400" />
-                Outils IA
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Button
-                variant="outline"
-                size="sm"
-                className={`w-full border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500 ${
-                  isRecording ? 'bg-red-500/20 border-red-500 text-red-400' : ''
-                }`}
-                onClick={handleMicToggle}
-              >
-                {isRecording ? <MicOff className="w-4 h-4 mr-2" /> : <Mic className="w-4 h-4 mr-2" />}
-                {isRecording ? 'Arrêter' : 'Message Audio'}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500"
-                onClick={handleFileUpload}
-              >
-                <Upload className="w-4 h-4 mr-2" />
-                Upload Documents
-              </Button>
             </CardContent>
           </Card>
         </div>

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,6 +7,8 @@ import {
   Target,
   Settings,
   Bot,
+  Mic,
+  Upload,
   TrendingUp
 } from 'lucide-react';
 
@@ -65,7 +66,7 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
             })}
           </nav>
 
-          {/* AI Assistant Status */}
+          {/* AI Assistant Section */}
           <div className="flex items-center space-x-3">
             <div className="hidden lg:flex items-center space-x-2 px-3 py-2 bg-slate-800/50 rounded-lg border border-slate-700/50">
               <Bot className="w-4 h-4 text-green-400" />
@@ -73,6 +74,35 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
               <Badge variant="secondary" className="bg-green-500/20 text-green-400 text-xs">
                 ML
               </Badge>
+            </div>
+            
+            {/* AI Tools */}
+            <div className="flex items-center space-x-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500"
+                onClick={() => onSectionChange('recommendations')}
+              >
+                <Mic className="w-4 h-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="border-slate-600 text-slate-300 hover:bg-slate-800/50 hover:border-slate-500"
+                onClick={() => onSectionChange('recommendations')}
+              >
+                <Upload className="w-4 h-4" />
+              </Button>
+              <Button
+                variant="default"
+                size="sm"
+                className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
+                onClick={() => onSectionChange('recommendations')}
+              >
+                <Bot className="w-4 h-4 mr-2" />
+                <span className="hidden sm:inline">Assistant</span>
+              </Button>
             </div>
           </div>
 
