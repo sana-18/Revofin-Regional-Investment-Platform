@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
   Target, 
   DollarSign, 
@@ -15,8 +16,10 @@ import {
   Shield, 
   Building2,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  Filter
 } from 'lucide-react';
+import { moroccanRegions, economicSectors } from '@/data/moroccanData';
 
 interface InvestmentPreferencesProps {
   onGenerateRecommendations: (preferences: any) => void;
@@ -27,16 +30,16 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
   const [riskTolerance, setRiskTolerance] = useState('moderate');
   const [timeHorizon, setTimeHorizon] = useState('medium');
   const [selectedSectors, setSelectedSectors] = useState<string[]>([]);
+  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
   const [investmentPriorities, setInvestmentPriorities] = useState<string[]>([]);
-
-  const sectors = [
-    'Agriculture', 'Industrie', 'Services', 'Tourisme', 'Technologies', 'Énergie',
-    'Textile', 'Automobile', 'Aéronautique', 'Immobilier', 'BTP', 'Finance'
-  ];
+  const [yearFilter, setYearFilter] = useState('2024');
+  const [genderFilter, setGenderFilter] = useState('all');
+  const [environmentFilter, setEnvironmentFilter] = useState('all');
 
   const priorities = [
     'Croissance du marché', 'Stabilité économique', 'Innovation technologique',
-    'Soutien gouvernemental', 'Potentiel d\'emploi', 'Impact environnemental'
+    'Soutien gouvernemental', 'Potentiel d\'emploi', 'Impact environnemental',
+    'Accessibilité géographique', 'Infrastructure développée'
   ];
 
   const handleSectorToggle = (sector: string) => {
@@ -44,6 +47,14 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
       prev.includes(sector) 
         ? prev.filter(s => s !== sector)
         : [...prev, sector]
+    );
+  };
+
+  const handleRegionToggle = (region: string) => {
+    setSelectedRegions(prev => 
+      prev.includes(region) 
+        ? prev.filter(r => r !== region)
+        : [...prev, region]
     );
   };
 
@@ -61,7 +72,13 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
       riskTolerance,
       timeHorizon,
       selectedSectors,
-      investmentPriorities
+      selectedRegions,
+      investmentPriorities,
+      filters: {
+        year: yearFilter,
+        gender: genderFilter,
+        environment: environmentFilter
+      }
     };
     onGenerateRecommendations(preferences);
   };
@@ -71,13 +88,62 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-white">Préférences d'Investissement</h1>
-          <p className="text-slate-400 mt-2">Configurez vos critères pour obtenir des recommandations personnalisées</p>
-        </div>
-        <div className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-lg border border-cyan-500/30">
-          <Target className="w-5 h-5 text-cyan-400" />
-          <span className="text-cyan-400 font-medium">Configuration Intelligente</span>
+          <p className="text-slate-400 mt-2">Configurez vos critères pour obtenir des recommandations basées sur les données marocaines</p>
         </div>
       </div>
+
+      {/* Filtres d'analyse */}
+      <Card className="gradient-card border-slate-700/50">
+        <CardHeader>
+          <CardTitle className="text-white flex items-center">
+            <Filter className="w-5 h-5 mr-2 text-cyan-400" />
+            Filtres d'Analyse
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <Label className="text-white">Année de référence</Label>
+              <Select value={yearFilter} onValueChange={setYearFilter}>
+                <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-slate-800 border-slate-700">
+                  <SelectItem value="2024">2024</SelectItem>
+                  <SelectItem value="2023">2023</SelectItem>
+                  <SelectItem value="2022">2022</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label className="text-white">Analyse par sexe</Label>
+              <Select value={genderFilter} onValueChange={setGenderFilter}>
+                <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-slate-800 border-slate-700">
+                  <SelectItem value="all">Tous</SelectItem>
+                  <SelectItem value="male">Homme</SelectItem>
+                  <SelectItem value="female">Femme</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label className="text-white">Milieu</Label>
+              <Select value={environmentFilter} onValueChange={setEnvironmentFilter}>
+                <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-slate-800 border-slate-700">
+                  <SelectItem value="all">Urbain et Rural</SelectItem>
+                  <SelectItem value="urban">Urbain</SelectItem>
+                  <SelectItem value="rural">Rural</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Investment Size */}
@@ -172,90 +238,59 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
             </RadioGroup>
           </CardContent>
         </Card>
-
-        {/* Time Horizon */}
-        <Card className="gradient-card border-slate-700/50">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center">
-              <Clock className="w-5 h-5 mr-2 text-purple-400" />
-              Horizon Temporel
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <RadioGroup value={timeHorizon} onValueChange={setTimeHorizon}>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800/50 transition-colors">
-                  <RadioGroupItem value="short" id="short" />
-                  <Label htmlFor="short" className="flex-1 cursor-pointer">
-                    <div className="text-white font-medium">Court terme (1-3 ans)</div>
-                    <div className="text-slate-400 text-sm">Liquidité rapide</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800/50 transition-colors">
-                  <RadioGroupItem value="medium" id="medium" />
-                  <Label htmlFor="medium" className="flex-1 cursor-pointer">
-                    <div className="text-white font-medium">Moyen terme (3-7 ans)</div>
-                    <div className="text-slate-400 text-sm">Croissance soutenue</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800/50 transition-colors">
-                  <RadioGroupItem value="long" id="long" />
-                  <Label htmlFor="long" className="flex-1 cursor-pointer">
-                    <div className="text-white font-medium">Long terme (7+ ans)</div>
-                    <div className="text-slate-400 text-sm">Maximisation du rendement</div>
-                  </Label>
-                </div>
-              </div>
-            </RadioGroup>
-          </CardContent>
-        </Card>
-
-        {/* Investment Priorities */}
-        <Card className="gradient-card border-slate-700/50">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center">
-              <TrendingUp className="w-5 h-5 mr-2 text-blue-400" />
-              Priorités d'Investissement
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 gap-3">
-              {priorities.map(priority => (
-                <div key={priority} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800/50 transition-colors">
-                  <Checkbox
-                    id={priority}
-                    checked={investmentPriorities.includes(priority)}
-                    onCheckedChange={() => handlePriorityToggle(priority)}
-                  />
-                  <Label htmlFor={priority} className="text-white cursor-pointer flex-1">
-                    {priority}
-                  </Label>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
       </div>
+
+      {/* Regions Selection */}
+      <Card className="gradient-card border-slate-700/50">
+        <CardHeader>
+          <CardTitle className="text-white flex items-center">
+            <Building2 className="w-5 h-5 mr-2 text-cyan-400" />
+            Régions d'Intérêt
+          </CardTitle>
+          <p className="text-slate-400">Sélectionnez les régions marocaines qui vous intéressent</p>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {moroccanRegions.map(region => (
+              <Button
+                key={region}
+                variant={selectedRegions.includes(region) ? "default" : "outline"}
+                className={`justify-start text-xs ${
+                  selectedRegions.includes(region)
+                    ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white"
+                    : "border-slate-600 text-slate-300 hover:bg-cyan-500/20 hover:border-cyan-500"
+                }`}
+                onClick={() => handleRegionToggle(region)}
+              >
+                {region}
+              </Button>
+            ))}
+          </div>
+          <div className="mt-4 text-sm text-slate-400">
+            {selectedRegions.length} région(s) sélectionnée(s)
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Sectors Selection */}
       <Card className="gradient-card border-slate-700/50">
         <CardHeader>
           <CardTitle className="text-white flex items-center">
-            <Building2 className="w-5 h-5 mr-2 text-cyan-400" />
-            Secteurs d'Intérêt
+            <Building2 className="w-5 h-5 mr-2 text-green-400" />
+            Secteurs d'Activité
           </CardTitle>
-          <p className="text-slate-400">Sélectionnez les secteurs qui vous intéressent</p>
+          <p className="text-slate-400">Sélectionnez les secteurs économiques d'intérêt</p>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {sectors.map(sector => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            {economicSectors.map(sector => (
               <Button
                 key={sector}
                 variant={selectedSectors.includes(sector) ? "default" : "outline"}
-                className={`justify-start ${
+                className={`justify-start text-xs ${
                   selectedSectors.includes(sector)
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white"
-                    : "border-slate-600 text-slate-300 hover:bg-cyan-500/20 hover:border-cyan-500"
+                    ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white"
+                    : "border-slate-600 text-slate-300 hover:bg-green-500/20 hover:border-green-500"
                 }`}
                 onClick={() => handleSectorToggle(sector)}
               >
@@ -269,24 +304,50 @@ export function InvestmentPreferences({ onGenerateRecommendations }: InvestmentP
         </CardContent>
       </Card>
 
+      {/* Investment Priorities */}
+      <Card className="gradient-card border-slate-700/50">
+        <CardHeader>
+          <CardTitle className="text-white flex items-center">
+            <TrendingUp className="w-5 h-5 mr-2 text-blue-400" />
+            Priorités d'Investissement
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {priorities.map(priority => (
+              <div key={priority} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-800/50 transition-colors">
+                <Checkbox
+                  id={priority}
+                  checked={investmentPriorities.includes(priority)}
+                  onCheckedChange={() => handlePriorityToggle(priority)}
+                />
+                <Label htmlFor={priority} className="text-white cursor-pointer flex-1">
+                  {priority}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Generate Recommendations */}
       <Card className="gradient-card border-slate-700/50">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xl font-bold text-white mb-2">Prêt pour les recommandations ?</h3>
+              <h3 className="text-xl font-bold text-white mb-2">Générer les Recommandations</h3>
               <p className="text-slate-400">
-                L'IA analysera vos préférences et générera des recommandations personnalisées
+                Analyse basée sur les données socio-économiques marocaines les plus récentes
               </p>
             </div>
             <Button
               size="lg"
               className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white"
               onClick={handleGenerateRecommendations}
-              disabled={selectedSectors.length === 0}
+              disabled={selectedSectors.length === 0 && selectedRegions.length === 0}
             >
               <Sparkles className="w-5 h-5 mr-2" />
-              Générer Recommandations
+              Analyser les Données
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>

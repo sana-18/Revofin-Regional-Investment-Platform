@@ -1,15 +1,16 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { 
   Home,
   BarChart3,
   Target,
   Settings,
-  Bot,
-  TrendingUp
+  TrendingUp,
+  LogOut,
+  User
 } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
 
 interface HeaderProps {
   activeSection: string;
@@ -17,11 +18,12 @@ interface HeaderProps {
 }
 
 export function Header({ activeSection, onSectionChange }: HeaderProps) {
+  const { user, logout } = useAuth();
+  
   const navigationItems = [
     { id: 'home', label: 'Accueil', icon: Home },
     { id: 'analysis', label: 'Analyse Combinée', icon: BarChart3 },
     { id: 'preferences', label: 'Recommandations', icon: Target },
-    { id: 'recommendations', label: 'Assistant IA', icon: Bot },
   ];
 
   return (
@@ -65,16 +67,30 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
             })}
           </nav>
 
-          {/* AI Assistant Status */}
-          <div className="flex items-center space-x-3">
-            <div className="hidden lg:flex items-center space-x-2 px-3 py-2 bg-slate-800/50 rounded-lg border border-slate-700/50">
-              <Bot className="w-4 h-4 text-green-400" />
-              <span className="text-sm text-slate-300">Assistant IA</span>
-              <Badge variant="secondary" className="bg-green-500/20 text-green-400 text-xs">
-                ML
-              </Badge>
+          {/* User Menu */}
+          {user ? (
+            <div className="flex items-center space-x-3">
+              <div className="hidden lg:flex items-center space-x-2 px-3 py-2 bg-slate-800/50 rounded-lg border border-slate-700/50">
+                <User className="w-4 h-4 text-cyan-400" />
+                <span className="text-sm text-slate-300">{user.email}</span>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-slate-300 hover:text-red-400"
+                onClick={logout}
+              >
+                <LogOut className="w-4 h-4" />
+              </Button>
             </div>
-          </div>
+          ) : (
+            <Button
+              onClick={() => onSectionChange('auth')}
+              className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+            >
+              Se connecter
+            </Button>
+          )}
 
           {/* Mobile Menu Button */}
           <Button

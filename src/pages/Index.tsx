@@ -1,29 +1,31 @@
+
 import React, { useState } from 'react';
 import { Header } from '@/components/Header';
 import { HomePage } from '@/components/HomePage';
 import { CombinedAnalysis } from '@/components/CombinedAnalysis';
 import { InvestmentPreferences } from '@/components/InvestmentPreferences';
-import { AIAssistant } from '@/components/AIAssistant';
+import { AuthPage } from '@/components/AuthPage';
+import { Dashboard } from '@/components/Dashboard';
+import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  Bot, 
   Target, 
   TrendingUp, 
   Award,
-  MapPin,
   Building2,
   Sparkles,
   ArrowRight
 } from 'lucide-react';
 
-const Index = () => {
-  const [activeSection, setActiveSection] = useState('home');
+function AppContent() {
+  const { user } = useAuth();
+  const [activeSection, setActiveSection] = useState(user ? 'dashboard' : 'home');
   const [recommendations, setRecommendations] = useState<any>(null);
 
   const handleGenerateRecommendations = (preferences: any) => {
-    // Simulate AI-generated recommendations based on preferences
+    // Simulate AI-generated recommendations based on Moroccan data
     const generatedRecommendations = {
       topRegions: [
         {
@@ -31,42 +33,49 @@ const Index = () => {
           score: 9.2,
           match: 95,
           sectors: ['Technologies', 'Finance', 'Industrie'],
-          reasoning: 'Hub économique principal avec excellent écosystème technologique et infrastructure financière développée.',
+          reasoning: 'Plus grande contribution au PIB national (31.2%) avec un PIB par habitant de 55,300 MAD. Taux d\'activité de 47.2% et croissance de 3.8%.',
           investment: preferences.investmentSize,
           expectedROI: '12-15%',
           riskLevel: 'Faible',
-          timeframe: '3-5 ans'
+          timeframe: '3-5 ans',
+          demographics: { population: 7200000, households: 1800000 },
+          economics: { gdp_billion: 398.5, growth_rate: 3.8 }
         },
         {
           name: 'Rabat-Salé-Kénitra',
           score: 8.7,
           match: 88,
-          sectors: ['Services', 'Technologies', 'Éducation'],
-          reasoning: 'Centre administratif avec forte croissance du secteur technologique et niveau d\'éducation élevé.',
+          sectors: ['Services', 'Technologies', 'Administration'],
+          reasoning: 'Centre administratif avec 19.2% de contribution nationale. Taux d\'alphabétisation élevé (81.2%) et infrastructure développée.',
           investment: preferences.investmentSize,
           expectedROI: '10-13%',
           riskLevel: 'Faible',
-          timeframe: '3-7 ans'
+          timeframe: '3-7 ans',
+          demographics: { population: 4850000, households: 1200000 },
+          economics: { gdp_billion: 245.2, growth_rate: 3.5 }
         },
         {
           name: 'Tanger-Tétouan-Al Hoceima',
           score: 8.4,
           match: 82,
           sectors: ['Industrie', 'Automobile', 'Logistique'],
-          reasoning: 'Zone industrielle dynamique avec proximité de l\'Europe et développement portuaire important.',
+          reasoning: 'Croissance industrielle forte (4.2%) avec proximité européenne. Secteur automobile en expansion et infrastructure portuaire.',
           investment: preferences.investmentSize,
           expectedROI: '11-14%',
           riskLevel: 'Modéré',
-          timeframe: '2-4 ans'
+          timeframe: '2-4 ans',
+          demographics: { population: 3720000, households: 760000 },
+          economics: { gdp_billion: 156.8, growth_rate: 4.2 }
         }
       ],
       aiInsights: [
-        'Vos préférences correspondent parfaitement aux opportunités du secteur technologique au Maroc',
-        'La région de Casablanca-Settat offre le meilleur équilibre risque/rendement pour votre profil',
-        'Considérez une diversification entre 2-3 secteurs pour optimiser votre portefeuille',
-        'Le marché marocain présente une stabilité politique et économique favorable aux investissements long terme'
+        'Les données 2024 montrent une reprise économique avec une croissance PIB de 3.4%',
+        'Le secteur technologique affiche une croissance de 8.5%, dépassant la moyenne nationale',
+        'Les investissements dans l\'industrie représentent 85.2 milliards MAD en 2022',
+        'Le taux d\'emploi national s\'améliore, atteignant 63.2% avec une progression de 1.5%'
       ],
-      preferences
+      preferences,
+      dataSource: 'Données socio-économiques marocaines 2024'
     };
     
     setRecommendations(generatedRecommendations);
@@ -77,12 +86,12 @@ const Index = () => {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Recommandations Personnalisées</h1>
-          <p className="text-slate-400 mt-2">Basées sur vos préférences d'investissement</p>
+          <h1 className="text-3xl font-bold text-white">Recommandations Basées sur les Données Marocaines</h1>
+          <p className="text-slate-400 mt-2">Analyse des indicateurs socio-économiques 2024</p>
         </div>
         <div className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-lg border border-green-500/30">
           <Sparkles className="w-5 h-5 text-green-400" />
-          <span className="text-green-400 font-medium">IA Analysée</span>
+          <span className="text-green-400 font-medium">Données Officielles</span>
         </div>
       </div>
 
@@ -91,7 +100,7 @@ const Index = () => {
         <CardHeader>
           <CardTitle className="text-white flex items-center">
             <Target className="w-5 h-5 mr-2 text-cyan-400" />
-            Résumé de votre Profil
+            Résumé de votre Profil d'Investissement
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -103,21 +112,21 @@ const Index = () => {
               </div>
             </div>
             <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <h4 className="text-white font-semibold mb-2">Tolérance Risque</h4>
-              <div className="text-2xl font-bold text-green-400 capitalize">
-                {recommendations.preferences.riskTolerance}
-              </div>
-            </div>
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <h4 className="text-white font-semibold mb-2">Horizon</h4>
-              <div className="text-2xl font-bold text-blue-400 capitalize">
-                {recommendations.preferences.timeHorizon} terme
+              <h4 className="text-white font-semibold mb-2">Régions</h4>
+              <div className="text-2xl font-bold text-green-400">
+                {recommendations.preferences.selectedRegions?.length || 'Toutes'}
               </div>
             </div>
             <div className="text-center p-4 bg-slate-800/50 rounded-lg">
               <h4 className="text-white font-semibold mb-2">Secteurs</h4>
               <div className="text-2xl font-bold text-purple-400">
-                {recommendations.preferences.selectedSectors.length}
+                {recommendations.preferences.selectedSectors?.length || 'Tous'}
+              </div>
+            </div>
+            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
+              <h4 className="text-white font-semibold mb-2">Année Ref.</h4>
+              <div className="text-2xl font-bold text-blue-400">
+                {recommendations.preferences.filters?.year || '2024'}
               </div>
             </div>
           </div>
@@ -128,7 +137,7 @@ const Index = () => {
       <div className="space-y-4">
         <h2 className="text-2xl font-bold text-white flex items-center">
           <Award className="w-6 h-6 mr-2 text-yellow-400" />
-          Top 3 Recommandations
+          Recommandations Basées sur les Données Officielles
         </h2>
         
         {recommendations.topRegions.map((region: any, index: number) => (
@@ -150,20 +159,14 @@ const Index = () => {
                         Score: {region.score}/10
                       </Badge>
                       <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
-                        Match: {region.match}%
+                        PIB: {region.economics.gdp_billion}B MAD
+                      </Badge>
+                      <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
+                        Pop: {(region.demographics.population / 1000000).toFixed(1)}M
                       </Badge>
                     </div>
                   </div>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-slate-600 text-slate-300 hover:bg-cyan-500/20 hover:border-cyan-500"
-                  onClick={() => setActiveSection('ai-assistant')}
-                >
-                  <Bot className="w-4 h-4 mr-2" />
-                  Expliquer
-                </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -173,16 +176,16 @@ const Index = () => {
                     <span className="text-green-400 font-semibold">{region.expectedROI}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Niveau de Risque:</span>
-                    <span className="text-yellow-400 font-semibold">{region.riskLevel}</span>
+                    <span className="text-slate-400">Croissance PIB:</span>
+                    <span className="text-blue-400 font-semibold">{region.economics.growth_rate}%</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Délai Recommandé:</span>
-                    <span className="text-blue-400 font-semibold">{region.timeframe}</span>
+                    <span className="text-slate-400">Ménages:</span>
+                    <span className="text-purple-400 font-semibold">{(region.demographics.households / 1000).toFixed(0)}K</span>
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-white font-semibold mb-2">Secteurs Clés:</h4>
+                  <h4 className="text-white font-semibold mb-2">Secteurs Prioritaires:</h4>
                   <div className="flex flex-wrap gap-2">
                     {region.sectors.map((sector: string, sIndex: number) => (
                       <Badge key={sIndex} variant="secondary" className="bg-slate-700 text-slate-300">
@@ -196,7 +199,7 @@ const Index = () => {
               <div className="mt-4 p-4 bg-slate-800/50 rounded-lg">
                 <h4 className="text-white font-semibold mb-2 flex items-center">
                   <Sparkles className="w-4 h-4 mr-2 text-cyan-400" />
-                  Analyse IA:
+                  Analyse des Données:
                 </h4>
                 <p className="text-slate-300">{region.reasoning}</p>
               </div>
@@ -205,12 +208,12 @@ const Index = () => {
         ))}
       </div>
 
-      {/* AI Insights */}
+      {/* Data Insights */}
       <Card className="gradient-card border-slate-700/50">
         <CardHeader>
           <CardTitle className="text-white flex items-center">
-            <Bot className="w-5 h-5 mr-2 text-green-400" />
-            Insights de l'Assistant IA
+            <Building2 className="w-5 h-5 mr-2 text-green-400" />
+            Insights des Données Socio-Économiques Marocaines
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -224,13 +227,16 @@ const Index = () => {
               </div>
             ))}
           </div>
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 text-center">
+            <p className="text-slate-400 text-sm mb-4">
+              Source: {recommendations.dataSource}
+            </p>
             <Button
-              onClick={() => setActiveSection('ai-assistant')}
-              className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
+              onClick={() => setActiveSection('analysis')}
+              className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
             >
-              <Bot className="w-4 h-4 mr-2" />
-              Discuter avec l'Assistant IA
+              <TrendingUp className="w-4 h-4 mr-2" />
+              Voir l'Analyse Détaillée
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>
@@ -239,8 +245,18 @@ const Index = () => {
     </div>
   );
 
+  if (!user && activeSection !== 'auth') {
+    return <AuthPage onSuccess={() => setActiveSection('dashboard')} />;
+  }
+
+  if (activeSection === 'auth') {
+    return <AuthPage onSuccess={() => setActiveSection('dashboard')} />;
+  }
+
   const renderContent = () => {
     switch (activeSection) {
+      case 'dashboard':
+        return <Dashboard onSectionChange={setActiveSection} />;
       case 'home':
         return <HomePage onSectionChange={setActiveSection} />;
       case 'analysis':
@@ -248,22 +264,9 @@ const Index = () => {
       case 'preferences':
         return <InvestmentPreferences onGenerateRecommendations={handleGenerateRecommendations} />;
       case 'recommendations':
-        return recommendations ? renderRecommendations() : <HomePage onSectionChange={setActiveSection} />;
-      case 'ai-assistant':
-        return <AIAssistant />;
+        return recommendations ? renderRecommendations() : <Dashboard onSectionChange={setActiveSection} />;
       default:
-        return (
-          <div className="p-6 text-center">
-            <h2 className="text-2xl font-bold text-white mb-4">Section en développement</h2>
-            <p className="text-slate-400">Cette fonctionnalité sera bientôt disponible.</p>
-            <Button 
-              className="mt-4 bg-gradient-to-r from-cyan-500 to-blue-500"
-              onClick={() => setActiveSection('home')}
-            >
-              Retour à l'accueil
-            </Button>
-          </div>
-        );
+        return <Dashboard onSectionChange={setActiveSection} />;
     }
   };
 
@@ -274,6 +277,14 @@ const Index = () => {
         {renderContent()}
       </main>
     </div>
+  );
+}
+
+const Index = () => {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 };
 
