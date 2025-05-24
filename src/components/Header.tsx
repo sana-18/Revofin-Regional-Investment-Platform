@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { 
@@ -8,7 +7,8 @@ import {
   Settings,
   TrendingUp,
   LogOut,
-  User
+  User,
+  Bot
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -24,6 +24,7 @@ export function Header({ activeSection, onSectionChange }: HeaderProps) {
     { id: 'home', label: 'Accueil', icon: Home },
     { id: 'analysis', label: 'Analyse Combinée', icon: BarChart3 },
     { id: 'preferences', label: 'Recommandations', icon: Target },
+    { id: 'assistant', label: 'Assistant IA', icon: Bot },
   ];
 
   return (
