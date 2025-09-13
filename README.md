@@ -1,73 +1,161 @@
-# Welcome to your Lovable project
+# 💼 RevoFin
 
-## Project info
+![Alt text](Thumbnail.png)
 
-**URL**: https://lovable.dev/projects/3903bd16-3708-4501-860f-b9d5e04fc7f9
+**An Intelligent Platform for Regional Investment Recommendation**
+*By RevoFin Team | Hackathon The Edge TechSpring, INSEA Morocco*
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🎯 Project Overview
 
-**Use Lovable**
+RevoFin is an **AI-powered regional investment recommendation platform** designed to reduce territorial inequalities and guide investors toward **personalized, high-impact opportunities**.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3903bd16-3708-4501-860f-b9d5e04fc7f9) and start prompting.
+By combining **sectoral and regional data**, **multi-agent AI expertise** (finance, regulation, and regional development), and **business intelligence (BI)**, RevoFin helps decision-makers make smarter, faster, and more responsible investment choices.
 
-Changes made via Lovable will be committed automatically to this repo.
+> “What if every dirham invested could transform a region?”
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 📊 The Problem
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+* Persistent **territorial inequalities** across Moroccan regions
+* Lack of **visibility on local opportunities**
+* Ongoing **digital transformation** of investment processes
+* Underutilization of available **regional and sectoral data**
 
-Follow these steps:
+**Challenges for investors:**
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+* Complex regulations
+* Time-consuming research
+* High uncertainty about costs & ROI
+* Limited support in regional comparisons
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 💡 Proposed Solution
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+An **intelligent regional investment platform** that:
 
-**Edit a file directly in GitHub**
+* Analyzes **sectoral and regional datasets**
+* Provides **personalized investment recommendations** aligned with user goals
+* Integrates **AI multi-agent experts** in:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+  * ⚖ Regulation
+  * 💼 Finance
+  * 🏭 Regional Development
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🎯 Project Objectives
 
-## What technologies are used for this project?
+* Identify and recommend **investment opportunities across Morocco**
+* Support investors in making **informed, data-driven decisions**
+* Contribute to **economic and social development** of targeted regions
+* Align with the **National Investment Charter** goals:
 
-This project is built with:
+  * Reduce regional disparities
+  * Facilitate investments
+  * Orient capital toward priority sectors
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## 👥 Target Audience
 
-Simply open [Lovable](https://lovable.dev/projects/3903bd16-3708-4501-860f-b9d5e04fc7f9) and click on Share -> Publish.
+* Regional entrepreneurs
+* Private investors & enterprises
+* Financial institutions
+* Local authorities & development agencies
+* NGOs and impact-driven organizations
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+## 🔬 Solution Architecture
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+**Core Components:**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+* **DeepSeek AI** → Advanced language model for intelligent responses
+* **LangChain** → Orchestration of multi-agent workflows
+* **FastAPI** → High-performance API with WebSocket support
+* **Chroma DB** → Vector search for semantic information retrieval
+* **Redis Cache** → High-speed caching for optimized response time
+* **Conversational Memory** → Context-aware AI assistant
+
+---
+
+## 🚀 Workflow
+
+1. **Business Intelligence (BI):**
+   Cross-analysis of sectoral and regional data
+
+2. **Recommendation Engine:**
+   Multi-criteria scoring (budget, risk tolerance, priorities)
+
+3. **Multi-Agent AI Experts:**
+
+   * Financial advisor: ROI, funding, incentives
+   * Regulatory expert: compliance, permits, timelines
+   * Regional analyst: infrastructure, labor force, comparative analysis
+
+---
+
+## 🎥 Demo
+
+👉 [Try the Web App Demo](#)
+
+---
+
+## 📈 Expected Impact
+
+* **Faster decision-making**
+* **Reduction of regional inequalities**
+* **Boost to high-potential sectors**
+* **Promotion of sustainable & responsible investment**
+
+---
+
+## 🛡 Competitive Advantage
+
+* **First mover:** First to combine AI, BI, and regional investment data
+* **High entry barriers:** Technical expertise + strategic data partnerships
+
+---
+
+## 🔮 Roadmap
+
+* Expand datasets with additional regional information
+* Improve recommendation system with advanced filtering
+* Enhance AI financial advisor with voice-based interaction
+* Build partnerships with financial institutions for premium services
+
+---
+
+## 📚 References
+
+* [Data.gov.ma](https://www.data.gov.ma)
+* [HCP](https://www.hcp.ma/)
+* [CRI Invest](https://www.cri-invest.ma)
+* [World Bank – Morocco](https://data.worldbank.org/country/morocco)
+* [Ministry of Finance Morocco](https://www.finances.gov.ma)
+* [AMDIE](https://www.amdie.gov.ma)
+
+---
+
+## 👥 Team
+
+| Name                | Role                       | Background                          |
+| ------------------- | -------------------------- | ----------------------------------- |
+| **Zineb ADAMMICHE** | AI Engineer                | IoT & Big Data Master, INPT Morocco |
+| **Sana BAKRIM**     | Data Scientist             | IoT & Big Data Master, INPT Morocco |
+| **Hamza ELHAIKI**   | AI Engineer                | IoT & Big Data Master, INPT Morocco |
+
+---
+
+## 📞 Contact
+
+For partnerships, collaborations, or technical inquiries:
+**RevoFin Team** – IoT & Big Data Masters, INPT Morocco
+
+> RevoFin is not just a platform — it’s a vision to transform regional economies through data-driven investment.
+
+
