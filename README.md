@@ -99,9 +99,10 @@ An **intelligent regional investment platform** that:
 
 ---
 
-## 🎥 Demo
+## 🎥 Demo & Pitch Slides
 
-👉 [Try the Web App Demo](#)
+👉 [View Canva Presentation](https://www.canva.com/design/DAGnCoWAiEc/0HQ5nQX87HVdnfusm6kr7w/view?utm_content=DAGnCoWAiEc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hface0762f6)
+👉 [Try the Web App Demo](https://lovable.dev/projects/73e31220-2c18-4ea4-9a5a-55cdf1ff4d1a)
 
 ---
 
