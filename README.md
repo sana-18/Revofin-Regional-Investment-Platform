@@ -3,6 +3,7 @@
 ![Alt text](Thumbnail.png)
 
 **An Intelligent Platform for Regional Investment Recommendation**
+
 *By RevoFin Team | Hackathon The Edge TechSpring, INSEA Morocco*
 
 ---
