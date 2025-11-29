@@ -148,7 +148,7 @@ An **intelligent regional investment platform** that:
 | Name                | Role                       | Background                          |
 | ------------------- | -------------------------- | ----------------------------------- |
 | **Zineb ADAMMICHE** | AI Engineer                | IoT & Big Data Master, INPT Morocco |
-| **Sana BAKRIM**     | Data Scientist             | IoT & Big Data Master, INPT Morocco |
+| **Sana BAKRIM**     | Data / AI  Team Leader     | IoT & Big Data Master, INPT Morocco |
 | **Hamza ELHAIKI**   | AI Engineer                | IoT & Big Data Master, INPT Morocco |
 
 ---
